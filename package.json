@@ -1,7 +1,8 @@
 {
   "name": "stremio-latino-addon",
-  "version": "1.0.0",
-  "description": "Addon de Stremio con resolución TMDB y scrapers modulares",
+  "version": "1.1.0",
+  "description": "Addon de Stremio con catalogos TMDB y scrapers modulares",
+  "license": "MIT",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
