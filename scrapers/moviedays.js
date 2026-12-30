@@ -32,7 +32,6 @@ function normalize(str = '') {
 async function getStreams(media) {
   if (!media?.title) return [];
 
-  // Ajusta la ruta de búsqueda si el sitio usa /?s= o /buscar/
   const query = encodeURIComponent(media.title);
   const searchHtml = await fetchHtml(`${BASE_URL}/?s=${query}`);
   const $ = cheerio.load(searchHtml);
@@ -61,7 +60,6 @@ async function getStreams(media) {
   const streams = [];
   const seen = new Set();
 
-  // Busca iframes o enlaces directos/embed en la ficha
   $$('iframe[src], source[src], video[src]').each((_, el) => {
     const src = $$(el).attr('src') || $$(el).attr('data-src');
     if (!src || seen.has(src)) return;
